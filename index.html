@@ -5,7 +5,7 @@
 <title>GHOST CYPHER | Official Artist Hub &amp; AI Studio</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-html,body{min-height:100vh}
+html,body{min-height:100vh;scroll-behavior:smooth}
 body{background:#07070b no-repeat center center fixed;background-size:cover;color:#f5f5fa;padding-bottom:95px}
 .overlay{background:linear-gradient(180deg,rgba(7,7,11,.45) 0%,rgba(7,7,11,.75) 60%,rgba(7,7,11,.92) 100%);min-height:100vh;padding:16px}
 .container{max-width:720px;margin:auto}
@@ -50,13 +50,14 @@ audio{width:100%;height:34px}
       <button class="btn btn-red" onclick="playIdx(0)">▶ Stream Free</button>
       <a class="btn btn-gold" id="storebtn" target="_blank" rel="noopener">🛒 Official Store ($0.99 / $10)</a>
       <a class="btn" id="cashbtn" target="_blank" rel="noopener">💸 Tip Cash App ($GhostCypher105617)</a>
+      <a class="btn btn-glass" href="#aistudio">🎙 AI Studio</a>
       <button class="btn btn-glass" onclick="sharePage()">📤 Share</button>
       <a class="btn btn-glass" href="https://youtube.com" target="_blank" rel="noopener">▶ YouTube</a>
     </div>
   </div>
   <div class="section-title">Album • Static &amp; Steel ($0.99 / Track • $10 Full Album)</div>
   <div id="tracklist"></div>
-  <div class="card" style="border-color:#00f0ff">
+  <div class="card" id="aistudio" style="border-color:#00f0ff">
     <div class="section-title" style="margin-top:0">🎙 Ghost Cypher AI Song Studio (Unlimited Free)</div>
     <p style="font-size:.84rem;color:#c8c8dc;margin-bottom:10px">Write your lyrics and beat tags below—tap Launch to copy your prompt automatically and generate unlimited tracks with free MP3 downloads.</p>
     <select id="ai-style">
