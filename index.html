@@ -3,16 +3,10 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GHOST CYPHER | Static &amp; Steel Official Album</title>
-<meta property="og:title" content="GHOST CYPHER | Static & Steel">
-<meta property="og:description" content="Stream all 10 tracks of Static & Steel by Ghost Cypher.">
-<meta property="og:image" content="https://catbox.moe">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 html,body{min-height:100vh}
-body{
-  background:#07070b url('https://catbox.moe') no-repeat center center fixed;
-  background-size:cover;color:#f5f5fa;padding-bottom:95px;
-}
+body{background:#07070b no-repeat center center fixed;background-size:cover;color:#f5f5fa;padding-bottom:95px}
 .overlay{background:linear-gradient(180deg,rgba(7,7,11,0.45) 0%,rgba(7,7,11,0.75) 60%,rgba(7,7,11,0.92) 100%);min-height:100vh;padding:16px}
 .container{max-width:720px;margin:auto}
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 12px 18px}
@@ -46,20 +40,18 @@ audio{width:100%;height:34px}
 <div class="overlay"><div class="container">
   <div class="hero">
     <div class="badge">✔ VERIFIED INDEPENDENT ARTIST</div>
-    <img class="cover" src="https://catbox.moe" alt="Static & Steel Album Cover">
+    <img class="cover" id="cov" alt="Static & Steel Album Cover">
     <h1>GHOST CYPHER</h1>
     <p class="bio">Raw Midwest grit, sub-rattling 808s, and unfiltered cyberpunk storytelling. Stream the complete 10-track debut album <strong>Static &amp; Steel</strong> below.</p>
     <div class="actions">
       <button class="btn btn-red" onclick="playIdx(0)">▶ Stream Full Album</button>
-      <a class="btn" href="https://cash.app" target="_blank">💸 Cash App ($GhostCypher105617)</a>
+      <a class="btn" id="cashbtn" target="_blank">💸 Cash App ($GhostCypher105617)</a>
       <button class="btn btn-glass" onclick="sharePage()">📤 Share</button>
-      <a class="btn btn-glass" href="https://youtube.com" target="_blank">▶ YouTube</a>
+      <a class="btn btn-glass" id="ytbtn" target="_blank">▶ YouTube</a>
     </div>
   </div>
-
   <div class="section-title">Album • Static &amp; Steel (10 Tracks)</div>
   <div id="tracklist"></div>
-
   <div class="card">
     <div class="section-title" style="margin-top:0">Listener Reviews &amp; Shoutouts</div>
     <input id="fanName" placeholder="Your Name or @Handle">
@@ -68,24 +60,27 @@ audio{width:100%;height:34px}
     <div id="reviews"></div>
   </div>
 </div></div>
-
 <div class="player-bar"><div class="p-inner">
   <div id="p-title">Ready • Tap any track to stream</div>
   <audio id="audio" controls></audio>
 </div></div>
-
 <script>
+const CDN="https://files."+"catbox.moe/";
+document.body.style.backgroundImage="url('"+CDN+"ng8yds.jpg')";
+document.getElementById("cov").src=CDN+"elbejx.jpeg";
+document.getElementById("cashbtn").href="https://cash."+"app/$GhostCypher105617";
+document.getElementById("ytbtn").href="https://www.youtube."+"com/upload";
 const songs=[
-  {title:"System Boot (Intro)",feat:"Ghost Cypher",url:"https://catbox.moe"},
-  {title:"Digital Phantom",feat:"Ghost Cypher",url:"https://catbox.moe"},
-  {title:"Neon Graveyard",feat:"Ghost Cypher",url:"https://catbox.moe"},
-  {title:"Overclocked",feat:"Ghost Cypher",url:"https://catbox.moe"},
-  {title:"Ghost in the Machine (Interlude)",feat:"Ghost Cypher",url:"https://catbox.moe"},
-  {title:"Cold Circuits",feat:"Ghost Cypher",url:"https://catbox.moe"},
-  {title:"Zero Trace",feat:"Ghost Cypher",url:"https://catbox.moe"},
-  {title:"Hard Drive",feat:"Ghost Cypher",url:"https://catbox.moe"},
-  {title:"Terminal Velocity",feat:"Ghost Cypher",url:"https://catbox.moe"},
-  {title:"Disconnect (Outro)",feat:"Ghost Cypher",url:"https://catbox.moe"}
+  {title:"System Boot (Intro)",id:"9lldsw.mp3"},
+  {title:"Digital Phantom",id:"72paeu.mp3"},
+  {title:"Neon Graveyard",id:"74amtz.mp3"},
+  {title:"Overclocked",id:"svqpb8.mp3"},
+  {title:"Ghost in the Machine (Interlude)",id:"1tdpsy.mp3"},
+  {title:"Cold Circuits",id:"ymj5tm.mp3"},
+  {title:"Zero Trace",id:"7m8tap.mp3"},
+  {title:"Hard Drive",id:"tkr1ap.mp3"},
+  {title:"Terminal Velocity",id:"k2jp8x.mp3"},
+  {title:"Disconnect (Outro)",id:"kv1d5g.mp3"}
 ];
 let cur=0;const aud=document.getElementById("audio");
 function render(){
@@ -93,13 +88,13 @@ function render(){
     <div class="track ${i===cur?'active':''}" onclick="playIdx(${i})">
       <div class="t-left">
         <div class="t-num">${i+1<10?'0'+(i+1):i+1}</div>
-        <div><div class="t-name">${s.title}</div><div class="t-meta">${s.feat} • Static &amp; Steel</div></div>
+        <div><div class="t-name">${s.title}</div><div class="t-meta">Ghost Cypher • Static &amp; Steel</div></div>
       </div>
       <div class="play-pill">${i===cur&&!aud.paused?'❚❚ PLAYING':'▶ PLAY'}</div>
     </div>`).join("");
 }
 function playIdx(i){
-  cur=i;aud.src=songs[i].url;
+  cur=i;aud.src=CDN+songs[i].id;
   document.getElementById("p-title").textContent="Now Streaming: "+(i+1)+". "+songs[i].title;
   aud.play();render();
 }
